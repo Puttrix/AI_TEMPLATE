@@ -8,6 +8,9 @@ entrypoints:
   adr_dir: .assistant/adr
   troubleshoot: .assistant/troubleshoot/runbook.md
   mcp_playbook: .assistant/mcp/playbook.md
+  agent_instructions: .assistant/AGENT_INSTRUCTIONS.md
+  agent_best_practices: .assistant/AGENT_BEST_PRACTICES.md
+  agent_guardrails: .assistant/AGENT_GUARDRAILS.md
   canvas:
     vision: .assistant/canvas/vision.md
     goals: .assistant/canvas/goals.md

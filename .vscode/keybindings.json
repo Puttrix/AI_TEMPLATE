@@ -1,32 +1,48 @@
+// PROJECT STARTUP TEMPLATE — Suggested Keybindings
+//
+// These are SUGGESTIONS, not automatic. VS Code does not load keybindings
+// from .vscode/keybindings.json. To use these:
+//
+//   1. Open the Command Palette (Cmd+Shift+P)
+//   2. Search "Open Keyboard Shortcuts (JSON)"
+//   3. Copy the entries below into that file
+//
+// All bindings use Ctrl+Cmd+<key> to avoid conflicts with built-in VS Code shortcuts.
+
 [
   {
-    "key": "cmd+shift+p",
+    "key": "ctrl+cmd+i",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Planning: Initialize Project"
+  },
+  {
+    "key": "ctrl+cmd+p",
     "command": "workbench.action.tasks.runTask",
     "args": "Planning: Project Start"
   },
   {
-    "key": "cmd+shift+k",
+    "key": "ctrl+cmd+c",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Planning: Checklist"
+  },
+  {
+    "key": "ctrl+cmd+k",
     "command": "workbench.action.tasks.runTask",
     "args": "Development: Session Start"
   },
   {
-    "key": "cmd+shift+e",
+    "key": "ctrl+cmd+e",
     "command": "workbench.action.tasks.runTask",
     "args": "Development: Session End"
   },
   {
-    "key": "cmd+shift+r",
+    "key": "ctrl+cmd+s",
     "command": "workbench.action.tasks.runTask",
-    "args": "Development: Quick Review"
+    "args": "Development: Status"
   },
   {
-    "key": "cmd+shift+h",
+    "key": "ctrl+cmd+h",
     "command": "workbench.action.tasks.runTask",
     "args": "Utility: Show Help"
-  },
-  {
-    "key": "cmd+shift+i",
-    "command": "workbench.action.tasks.runTask",
-    "args": "Planning: Initialize Project"
   }
 ]

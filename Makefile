@@ -1,133 +1,133 @@
 # ========================================
 # PROJECT STARTUP TEMPLATE
 # ========================================
-# A structured template for TRD-driven project planning and execution
-# 
-# Workflow: TRD (ChatGPT) → Canvas (Context) → Plan (Timeline) → 
-#           Backlog (Tasks) → Status (Health) → History (Decisions)
-#
-# Documentation: See README.md, TEMPLATE_GUIDE.md, WORKFLOW.md
-#
+# Workflow: TRD → Canvas → Plan → Backlog → Status → History
+# Docs: TEMPLATE_GUIDE.md, WORKFLOW.md, QUICK_START.md
 # ========================================
 
 PROMPTS_DIR ?= .assistant/prompts
-TRD_DIR ?= .assistant/trd
+TRD_DIR     ?= .assistant/trd
+CANVAS_DIR  ?= .assistant/canvas
 
-.PHONY: project-start session-start session-end migration print-project print-kickoff print-end print-migration print-trd trd check-planning print-planning planning requirements-review planning-checklist help verify-env print-review review init
+.PHONY: project-start session-start session-end migration \
+        trd planning requirements-review planning-checklist \
+        review status verify-env init help
 
 # ========================================
 # PLANNING PHASE
 # ========================================
 
-print-project:
-	@echo "=== Project Startup ==="
+project-start: verify-env planning-checklist
+	@echo ""
+	@echo "=== Project Startup Prompt ==="
 	@cat $(PROMPTS_DIR)/project_startup.md
+	@echo ""
+	@echo ">>> Copy the prompt above into your AI assistant to begin planning."
 
-project-start: check-planning print-project
-	@echo ">>> Review TRD, Canvas, then update plan.md"
+trd:
+	@echo "=== Technical Requirements Documents ==="
+	@ls -la $(TRD_DIR)/ 2>/dev/null || echo "No TRDs found. Add .md files to $(TRD_DIR)/"
 
-print-kickoff:
-	@echo "=== Session Kickoff (MCP-aware) ==="
-	@cat $(PROMPTS_DIR)/kickoff.md
+planning:
+	@echo "=== Planning Phase ==="
+	@echo ""
+	@echo "1. TRD files:"
+	@ls $(TRD_DIR)/ 2>/dev/null || echo "   (none — add .md files to $(TRD_DIR)/)"
+	@echo ""
+	@echo "2. Canvas files:"
+	@ls $(CANVAS_DIR)/ 2>/dev/null || echo "   (none)"
+	@echo ""
+	@echo "3. Next: fill canvas, then create plan.md and backlog.md from TRD"
 
-print-end:
-	@echo "=== End Session (MCP-aware) ==="
-	@cat $(PROMPTS_DIR)/end_session.md
+requirements-review:
+	@echo "=== TRD Requirements Coverage ==="
+	@echo "TRDs in $(TRD_DIR)/:"
+	@ls $(TRD_DIR)/ 2>/dev/null || echo "  (none)"
+	@echo ""
+	@echo "Cross-reference with .assistant/backlog.md to ensure all requirements are tracked."
 
-session-start: print-kickoff
-	@echo ">>> Paste above into gpt-5-codex in VS Code."
-
-session-end: print-end
-	@echo ">>> Paste above into gpt-5-codex in VS Code."
-
-print-migration:
-	@echo "=== Migration ==="
-	@cat $(PROMPTS_DIR)/migration.md
-
-migration: print-migration
-	@echo ">>> Paste above into gpt-5-codex in VS Code."
+planning-checklist:
+	@echo "=== Planning Checklist ==="
+	@echo "TRD present:         $$(test -n "$$(ls -A $(TRD_DIR) 2>/dev/null)" && echo '✓' || echo '✗  add .md files to $(TRD_DIR)/')"
+	@echo "vision.md filled:    $$(test -s $(CANVAS_DIR)/vision.md && echo '✓' || echo '✗  fill in $(CANVAS_DIR)/vision.md')"
+	@echo "goals.md filled:     $$(test -s $(CANVAS_DIR)/goals.md && echo '✓' || echo '✗  fill in $(CANVAS_DIR)/goals.md')"
+	@echo "stakeholders filled: $$(test -s $(CANVAS_DIR)/stakeholders.md && echo '✓' || echo '✗  fill in $(CANVAS_DIR)/stakeholders.md')"
+	@echo "questions.md filled: $$(test -s $(CANVAS_DIR)/questions.md && echo '✓' || echo '✗  fill in $(CANVAS_DIR)/questions.md')"
+	@echo "plan.md exists:      $$(test -s .assistant/plan.md && echo '✓' || echo '✗  create .assistant/plan.md')"
+	@echo "backlog.md exists:   $$(test -s .assistant/backlog.md && echo '✓' || echo '✗  create .assistant/backlog.md')"
+	@echo "status.md exists:    $$(test -s .assistant/status.md && echo '✓' || echo '✗  create .assistant/status.md')"
 
 # ========================================
 # DEVELOPMENT PHASE
 # ========================================
 
-session-start: print-kickoff
-	@echo ">>> Paste above into gpt-5-codex in VS Code."
-
-session-end: print-end
-	@echo ">>> Paste above into gpt-5-codex in VS Code."
-
-# ========================================
-# PLANNING PHASE CONTINUED
-# ========================================
-	@echo "=== Technical Requirements Document(s) ==="
-	@ls -la $(TRD_DIR)/ 2>/dev/null || echo "No TRDs found. Add .md files to $(TRD_DIR)/"
-
-trd: print-trd
-
-check-planning:
-	@test -n "$$(ls -A $(TRD_DIR))" || (echo "⚠️  No TRDs found in $(TRD_DIR)/"; exit 1)
-	@test -f .assistant/plan.md || echo "⚠️  plan.md not found"
-	@test -f .assistant/backlog.md || echo "⚠️  backlog.md not found"
-
-print-planning:
-	@echo "=== Planning Phase ==="
-	@echo "1. Review TRD(s):"
-	@make print-trd
+session-start:
+	@echo "=== Session Kickoff Prompt ==="
+	@cat $(PROMPTS_DIR)/kickoff.md
 	@echo ""
-	@echo "2. Review Canvas:"
-	@ls -la .assistant/canvas/
+	@echo ">>> Copy the prompt above into your AI assistant to begin this session."
+
+session-end:
+	@echo "=== End Session Prompt ==="
+	@cat $(PROMPTS_DIR)/end_session.md
 	@echo ""
-	@echo "3. Create/Update plan.md based on TRD requirements"
-
-planning: print-planning
-
-requirements-review:
-	@echo "=== TRD Requirements Coverage ==="
-	@echo "Review $(TRD_DIR)/ and cross-reference with .assistant/backlog.md"
-
-planning-checklist:
-	@echo "=== Planning Checklist ==="
-	@echo "✓ TRD reviewed: $$(test -n "$$(ls -A $(TRD_DIR))" && echo 'YES' || echo 'NO')"
-	@echo "✓ Canvas completed: $$(test -f .assistant/canvas.md && echo 'YES' || echo 'NO')"
-	@echo "✓ Backlog created: $$(test -f .assistant/backlog.md && echo 'YES' || echo 'NO')"
-	@echo "✓ Plan created: $$(test -f .assistant/plan.md && echo 'YES' || echo 'NO')"
-	@echo "✓ Status updated: $$(test -f .assistant/status.md && echo 'YES' || echo 'NO')"
+	@echo ">>> Copy the prompt above into your AI assistant to close this session."
 
 # ========================================
-# DOCUMENTATION & UTILITY
+# OPERATIONS
 # ========================================
-	@test -d .assistant || (echo "Error: .assistant/ not found. Run from project root."; exit 1)
-	@test -f Makefile || (echo "Error: Makefile not found."; exit 1)
 
-print-review:
-	@echo "=== Project Review ==="
-	@echo "Current status from status.md:"
-	@head -30 .assistant/status.md 2>/dev/null || echo "status.md not found"
+migration:
+	@echo "=== Migration Prompt ==="
+	@cat $(PROMPTS_DIR)/migration.md
+	@echo ""
+	@echo ">>> Copy the prompt above into your AI assistant to run the migration."
 
-review: print-review
+# ========================================
+# UTILITY
+# ========================================
+
+status:
+	@echo "=== Current Project Status ==="
+	@cat .assistant/status.md 2>/dev/null || echo "status.md not found — run 'make project-start' first"
+
+review: status
+
+verify-env:
+	@echo "=== Environment Check ==="
+	@command -v node  >/dev/null 2>&1 && echo "node:  ✓ $$(node --version)"  || echo "node:  ✗  not found (required for MCP servers)"
+	@command -v npx   >/dev/null 2>&1 && echo "npx:   ✓ $$(npx --version)"   || echo "npx:   ✗  not found (required for MCP servers)"
+	@command -v git   >/dev/null 2>&1 && echo "git:   ✓ $$(git --version)"   || echo "git:   ✗  not found"
+	@test -f .mcp.json && echo "mcp:   ✓ .mcp.json found" || echo "mcp:   –  no .mcp.json (optional)"
+	@test -f .env      && echo "env:   ✓ .env found"      || echo "env:   –  no .env (add if using MCP env vars)"
+
+init: verify-env planning-checklist
+	@echo ""
+	@echo "✓ Initialization check complete."
+	@echo "  Run 'make project-start' to begin planning."
 
 help:
-	@echo "=== Project Startup Workflow ==="
 	@echo ""
-	@echo "PLANNING PHASE:"
-	@echo "  make project-start        - Initialize project with TRD/Canvas checks"
-	@echo "  make planning             - Full planning workflow"
-	@echo "  make planning-checklist    - Verify all planning artifacts exist"
-	@echo "  make requirements-review   - Cross-ref TRD with backlog"
+	@echo "PROJECT STARTUP TEMPLATE"
+	@echo "========================"
 	@echo ""
-	@echo "DEVELOPMENT PHASE:"
-	@echo "  make session-start         - Begin work session"
-	@echo "  make session-end           - End work session"
+	@echo "PLANNING PHASE"
+	@echo "  make project-start       Initialize project (env check + prompt)"
+	@echo "  make trd                 List TRD files"
+	@echo "  make planning            Show planning overview"
+	@echo "  make planning-checklist  Check all planning artifacts exist"
+	@echo "  make requirements-review Cross-reference TRD with backlog"
 	@echo ""
-	@echo "OPERATIONS:"
-	@echo "  make migration             - Handle migrations"
-	@echo "  make trd                   - List TRD files"
-	@echo "  make review                - Project status snapshot"
+	@echo "DEVELOPMENT PHASE"
+	@echo "  make session-start       Print session kickoff prompt"
+	@echo "  make session-end         Print session closure prompt"
 	@echo ""
-	@echo "SETUP & UTILITY:"
-	@echo "  make init                  - Full project initialization"
-	@echo "  make help                  - Show this help message"
-
-init: verify-env check-planning planning-checklist
-	@echo "✓ Project initialized and ready"
+	@echo "OPERATIONS"
+	@echo "  make migration           Print migration prompt"
+	@echo ""
+	@echo "UTILITY"
+	@echo "  make status              Show current status.md"
+	@echo "  make verify-env          Check required tools are installed"
+	@echo "  make init                Full initialization check"
+	@echo "  make help                Show this message"
+	@echo ""
