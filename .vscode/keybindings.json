@@ -1,0 +1,32 @@
+[
+  {
+    "key": "cmd+shift+p",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Planning: Project Start"
+  },
+  {
+    "key": "cmd+shift+k",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Development: Session Start"
+  },
+  {
+    "key": "cmd+shift+e",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Development: Session End"
+  },
+  {
+    "key": "cmd+shift+r",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Development: Quick Review"
+  },
+  {
+    "key": "cmd+shift+h",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Utility: Show Help"
+  },
+  {
+    "key": "cmd+shift+i",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Planning: Initialize Project"
+  }
+]

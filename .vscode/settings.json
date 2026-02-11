@@ -1,0 +1,30 @@
+{
+  "// Workflow Documentation": "See README.md, TEMPLATE_GUIDE.md, and WORKFLOW.md for complete documentation",
+  "// Task Groups": {
+    "Planning": "Use to clarify vision, create plan, and build backlog",
+    "Development": "Daily work sessions with quick review for status checks",
+    "Operations": "Deployment and migration tasks",
+    "Utility": "Helper commands and environment verification"
+  },
+  "// Keyboard Shortcuts (Mac)": {
+    "Cmd+Shift+I": "Initialize project (verify environment and structure)",
+    "Cmd+Shift+P": "Start planning phase",
+    "Cmd+Shift+K": "Start development session",
+    "Cmd+Shift+E": "End development session",
+    "Cmd+Shift+R": "Quick review (check project status)",
+    "Cmd+Shift+H": "Show all available commands"
+  },
+  "// Quick Access": "Use Cmd+Shift+P and type task name to find any task",
+  "// Recommended Workflow": {
+    "Day 1": "make init → Planning: Project Start → Planning: Full Workflow → Planning: Checklist",
+    "Daily": "Development: Session Start → [work] → Development: Session End",
+    "Mid-Week": "Development: Quick Review",
+    "Deployment": "Operations: Migration"
+  },
+  "editor.formatOnSave": false,
+  "editor.wordWrap": "on",
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  }
+}
