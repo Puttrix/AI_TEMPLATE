@@ -3,7 +3,7 @@
 # Files listed here are owned by the template and safe to overwrite on update.
 # Everything NOT listed here is project-specific and will never be touched.
 #
-# To update your project: make update-template TEMPLATE_REPO=https://github.com/you/AI_TEMPLATE.git
+# To update your project: make update-template
 #
 # Project-specific files intentionally excluded:
 #   .assistant/plan.md

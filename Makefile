@@ -8,7 +8,7 @@
 PROMPTS_DIR   ?= .assistant/prompts
 TRD_DIR       ?= .assistant/trd
 CANVAS_DIR    ?= .assistant/canvas
-TEMPLATE_REPO ?= # Set this: https://github.com/you/AI_TEMPLATE.git
+TEMPLATE_REPO ?= https://github.com/Puttrix/AI_TEMPLATE.git
 
 .PHONY: project-start session-start session-end migration \
         trd planning requirements-review planning-checklist \
