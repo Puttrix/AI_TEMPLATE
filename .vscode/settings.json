@@ -1,26 +1,31 @@
 {
-  "// Workflow Documentation": "See README.md, TEMPLATE_GUIDE.md, and WORKFLOW.md for complete documentation",
+  "// Workflow Documentation": "See TEMPLATE_GUIDE.md, WORKFLOW.md, and QUICK_START.md",
+
   "// Task Groups": {
-    "Planning": "Use to clarify vision, create plan, and build backlog",
-    "Development": "Daily work sessions with quick review for status checks",
-    "Operations": "Deployment and migration tasks",
-    "Utility": "Helper commands and environment verification"
+    "Planning":    "Clarify vision, create plan, build backlog",
+    "Development": "Daily work sessions and status checks",
+    "Operations":  "Deployment and migration",
+    "Utility":     "Environment checks and help"
   },
-  "// Keyboard Shortcuts (Mac)": {
-    "Cmd+Shift+I": "Initialize project (verify environment and structure)",
-    "Cmd+Shift+P": "Start planning phase",
-    "Cmd+Shift+K": "Start development session",
-    "Cmd+Shift+E": "End development session",
-    "Cmd+Shift+R": "Quick review (check project status)",
-    "Cmd+Shift+H": "Show all available commands"
+
+  "// Keyboard Shortcuts": {
+    "Note":             "These are suggestions — copy from .vscode/keybindings.json into your user keybindings (Cmd+Shift+P → 'Open Keyboard Shortcuts JSON')",
+    "Ctrl+Cmd+I":       "Planning: Initialize Project",
+    "Ctrl+Cmd+P":       "Planning: Project Start",
+    "Ctrl+Cmd+C":       "Planning: Checklist",
+    "Ctrl+Cmd+K":       "Development: Session Start",
+    "Ctrl+Cmd+E":       "Development: Session End",
+    "Ctrl+Cmd+S":       "Development: Status",
+    "Ctrl+Cmd+H":       "Utility: Show Help"
   },
-  "// Quick Access": "Use Cmd+Shift+P and type task name to find any task",
+
   "// Recommended Workflow": {
-    "Day 1": "make init → Planning: Project Start → Planning: Full Workflow → Planning: Checklist",
-    "Daily": "Development: Session Start → [work] → Development: Session End",
-    "Mid-Week": "Development: Quick Review",
-    "Deployment": "Operations: Migration"
+    "Day 1":     "Ctrl+Cmd+I (init) → Ctrl+Cmd+P (project start) → Ctrl+Cmd+C (checklist)",
+    "Daily":     "Ctrl+Cmd+K (session start) → [work] → Ctrl+Cmd+E (session end)",
+    "Check-in":  "Ctrl+Cmd+S (status)",
+    "Migration": "Terminal → Run Task → Operations: Migration"
   },
+
   "editor.formatOnSave": false,
   "editor.wordWrap": "on",
   "[markdown]": {
