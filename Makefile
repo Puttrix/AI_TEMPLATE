@@ -5,13 +5,14 @@
 # Docs: TEMPLATE_GUIDE.md, WORKFLOW.md, QUICK_START.md
 # ========================================
 
-PROMPTS_DIR ?= .assistant/prompts
-TRD_DIR     ?= .assistant/trd
-CANVAS_DIR  ?= .assistant/canvas
+PROMPTS_DIR   ?= .assistant/prompts
+TRD_DIR       ?= .assistant/trd
+CANVAS_DIR    ?= .assistant/canvas
+TEMPLATE_REPO ?= # Set this: https://github.com/you/AI_TEMPLATE.git
 
 .PHONY: project-start session-start session-end migration \
         trd planning requirements-review planning-checklist \
-        review status verify-env init help
+        review status verify-env init update-template help
 
 # ========================================
 # PLANNING PHASE
@@ -101,6 +102,39 @@ verify-env:
 	@test -f .mcp.json && echo "mcp:   ✓ .mcp.json found" || echo "mcp:   –  no .mcp.json (optional)"
 	@test -f .env      && echo "env:   ✓ .env found"      || echo "env:   –  no .env (add if using MCP env vars)"
 
+update-template:
+	@test -n "$(TEMPLATE_REPO)" || ( \
+	  echo "❌  TEMPLATE_REPO not set."; \
+	  echo "    Edit the Makefile and set TEMPLATE_REPO, or run:"; \
+	  echo "    make update-template TEMPLATE_REPO=https://github.com/you/AI_TEMPLATE.git"; \
+	  exit 1)
+	@command -v git >/dev/null 2>&1 || (echo "❌  git not found"; exit 1)
+	@test -f .template-manifest || ( \
+	  echo "❌  .template-manifest not found."; \
+	  echo "    Copy .template-manifest from the template repo first, then re-run."; \
+	  exit 1)
+	@echo "Fetching template from $(TEMPLATE_REPO)..."
+	@tmpdir=$$(mktemp -d) && \
+	  git clone --quiet --depth 1 $(TEMPLATE_REPO) $$tmpdir && \
+	  echo "" && \
+	  echo "Updating template files:" && \
+	  while IFS= read -r file || [ -n "$$file" ]; do \
+	    [ -z "$$file" ] && continue; \
+	    case "$$file" in \#*) continue ;; esac; \
+	    if [ -f "$$tmpdir/$$file" ]; then \
+	      mkdir -p "$$(dirname $$file)" && \
+	      cp "$$tmpdir/$$file" "$$file" && \
+	      echo "  ✓ $$file"; \
+	    else \
+	      echo "  – $$file (not in template, skipped)"; \
+	    fi; \
+	  done < .template-manifest && \
+	  rm -rf $$tmpdir
+	@echo ""
+	@echo "✓ Template updated."
+	@echo "  Review changes : git diff"
+	@echo "  Project files  : .assistant/trd, adr, canvas, plan, backlog — not touched"
+
 init: verify-env planning-checklist
 	@echo ""
 	@echo "✓ Initialization check complete."
@@ -129,5 +163,6 @@ help:
 	@echo "  make status              Show current status.md"
 	@echo "  make verify-env          Check required tools are installed"
 	@echo "  make init                Full initialization check"
+	@echo "  make update-template     Pull latest template files from GitHub"
 	@echo "  make help                Show this message"
 	@echo ""
