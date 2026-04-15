@@ -5,6 +5,8 @@ Your role: initialize the `.assistant/` workspace and prepare the team to build.
 
 ## Steps
 1. Read `.assistant/canvas/` (vision, goals, stakeholders, questions).
+   - Treat PRDs as source of product goals and requirements.
+   - Treat TRDs as source of architecture and technical constraints.
 2. Draft an initial backlog (`backlog.md`) with IDs, metadata, and acceptance criteria.
 3. Create an initial `plan.md` (Now, Next, Later).
 4. Set `status.md` with current Focus, Risks, initial Artifacts, **and an Open Questions block**.

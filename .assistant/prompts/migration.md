@@ -4,6 +4,8 @@ We are migrating an older project into the `.assistant/` workflow.
 
 ## Steps
 1. Review existing repo structure, README, docs, issues, commits.
+   - Treat PRDs as source of product goals and requirements.
+   - Treat TRDs as source of architecture and technical constraints.
 2. Move vision/mission and design notes → `.assistant/canvas/`.
 3. Extract known goals and TODOs → `.assistant/backlog.md` (with P-IDs, tags, accepts).
 4. Create/update `.assistant/plan.md` (Now, Next, Later).
